@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microbiology Labs 3–8 Quiz (100 MCQs)</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--text:#1d2433;--muted:#5b667a;--line:#e0e5f0;--a:#4f46e5;--ab:#eceafd;--g:#16a34a;--gb:#e6f7ec;--r:#dc2626;--rb:#fde8e8;--y:#ca8a04;--yb:#fdf6dc;--t:#0f9d8a;--o:#e8590c;--shadow:0 2px 12px rgba(30,40,80,.09)}
+:root[data-theme="dark"]{--bg:#10141f;--panel:#1a2030;--text:#e7ebf5;--muted:#9aa5bd;--line:#2b3550;--a:#818cf8;--ab:#23265a;--g:#4ade80;--gb:#10301c;--r:#f87171;--rb:#3a1717;--y:#facc15;--yb:#352c0a;--t:#2dd4bf;--o:#fb923c;--shadow:0 2px 12px rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;font-size:16px}
+header{background:linear-gradient(120deg,#4f46e5,#0f9d8a 55%,#e8590c);color:#fff;padding:26px 18px;text-align:center}
+header h1{margin:0 0 4px;font-size:1.7rem}
+header p{margin:0;opacity:.92}
+.wrap{max-width:840px;margin:0 auto;padding:18px 14px 60px}
+.top{display:flex;justify-content:flex-end;margin-bottom:8px}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:12px;padding:11px 20px;font-weight:600;background:var(--a);color:#fff;box-shadow:var(--shadow)}
+.btn.sec{background:var(--panel);color:var(--text);border:1px solid var(--line)}
+.btn.g{background:var(--g);color:#fff}
+.btn.o{background:var(--o);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.small{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:5px 14px;font-size:.88rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2{margin:0 0 10px;font-size:1.2rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{display:flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:12px;padding:7px 12px;cursor:pointer;background:var(--bg);user-select:none}
+.chip input{accent-color:var(--a)}
+.chip.c4{border-left:6px solid var(--t)} .chip.c5{border-left:6px solid var(--o)}
+.chip.on{background:var(--ab);border-color:var(--a)}
+.chip small{color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0}
+.row label{display:flex;gap:6px;align-items:center;cursor:pointer}
+select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
+.hide{display:none!important}
+/* quiz */
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--t),var(--a));width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.92rem;color:var(--muted);margin:10px 0 6px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.8rem;font-weight:700;color:#fff}
+.tag.c4{background:var(--t)} .tag.c5{background:var(--o)}
+.q{font-size:1.15rem;font-weight:600;margin:12px 0 16px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:9px 0;color:var(--text);transition:.12s}
+.opt:hover:not(:disabled){border-color:var(--a);background:var(--ab)}
+.opt b{flex:0 0 28px;height:28px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.opt.sel{border-color:var(--a);background:var(--ab)}
+.opt.sel b{background:var(--a);color:#fff}
+.opt.ok{border-color:var(--g);background:var(--gb)}
+.opt.ok b{background:var(--g);color:#fff}
+.opt.bad{border-color:var(--r);background:var(--rb)}
+.opt.bad b{background:var(--r);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;border-left:6px solid var(--g);background:var(--gb)}
+.fb.bad{border-color:var(--r);background:var(--rb)}
+.fb strong{display:block;margin-bottom:3px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:8px}
+.grid button{height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:.85rem}
+.grid button.cur{outline:3px solid var(--a)}
+.grid button.ans{background:var(--ab);border-color:var(--a)}
+.grid button.ok{background:var(--gb);border-color:var(--g)}
+.grid button.bad{background:var(--rb);border-color:var(--r)}
+/* result */
+.score{display:flex;gap:22px;align-items:center;flex-wrap:wrap;justify-content:center}
+.ring{--p:0;width:170px;height:170px;border-radius:50%;background:conic-gradient(var(--c,var(--g)) calc(var(--p)*1%),var(--line) 0);display:flex;align-items:center;justify-content:center}
+.ring div{width:134px;height:134px;border-radius:50%;background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:2rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;min-width:260px}
+.stats div{text-align:center;border-radius:12px;padding:10px}
+.stats .s1{background:var(--gb);color:var(--g)} .stats .s2{background:var(--rb);color:var(--r)} .stats .s3{background:var(--yb);color:var(--y)}
+.stats b{display:block;font-size:1.6rem}
+.lb{margin:10px 0}
+.lb .h{display:flex;justify-content:space-between;font-size:.92rem;margin-bottom:3px}
+.lb .bar{height:12px}
+.rv{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--bg)}
+.rv.bad{border-left:6px solid var(--r)} .rv.ok{border-left:6px solid var(--g)} .rv.un{border-left:6px solid var(--y)}
+.rv p{margin:4px 0}
+.yours{color:var(--r);font-weight:600} .right{color:var(--g);font-weight:600}
+.tag.clab{background:var(--a)}.chip.clab{border-left:6px solid var(--a)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧪 Microbiology Labs Quiz</h1>
+  <p>Labs 3–8 · Staining, Counting, Water MPN, Mycology &amp; Antimicrobials · 100 multiple-choice questions · exam-style</p>
+</header>
+
+<div class="wrap">
+  <div class="top" style="justify-content:space-between"><a class="small" href="index.html" style="text-decoration:none;color:inherit">← Study guide</a><button class="small" id="theme">🌓 Dark / Light</button></div>
+
+  <!-- MENU -->
+  <div id="menu">
+    <div class="card">
+      <h2>1) Choose the lessons</h2>
+      <div class="row">
+        <button class="small" id="selAll">Select all</button>
+        <button class="small" id="selC4">Safety + Labs 3–5</button>
+        <button class="small" id="selC5">Labs 6–8</button>
+      </div>
+      <div class="chips" id="chips"></div>
+      <p id="avail" style="color:var(--muted);margin:6px 0 0"></p>
+    </div>
+    <div class="card">
+      <h2>2) Choose the mode</h2>
+      <div class="row">
+        <label><input type="radio" name="mode" value="study" checked> <b>Study mode</b> – see right/wrong and the explanation after each question</label>
+      </div>
+      <div class="row">
+        <label><input type="radio" name="mode" value="exam"> <b>Exam mode</b> – no feedback until the end, then full review</label>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="shuf" checked> Shuffle question order</label>
+        <label>Number of questions:
+          <select id="count"><option value="0">All selected</option><option value="25">25</option><option value="50">50</option></select>
+        </label>
+      </div>
+    </div>
+    <button class="btn" id="start" style="width:100%;font-size:1.1rem">▶ Start quiz</button>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz" class="hide">
+    <div class="card">
+      <div class="meta"><span id="qnum"></span><span id="qtag"></span><span id="live"></span></div>
+      <div class="bar"><i id="pb"></i></div>
+      <div class="q" id="qtext"></div>
+      <div id="opts"></div>
+      <div id="fb"></div>
+      <div class="nav">
+        <button class="btn sec" id="prev">← Previous</button>
+        <button class="btn" id="next">Next →</button>
+      </div>
+    </div>
+    <div class="card">
+      <details><summary style="cursor:pointer;font-weight:600">🧭 Question navigator</summary><div class="grid" id="grid"></div></details>
+      <div class="row" style="margin-top:12px"><button class="btn o" id="finish">Finish &amp; see result</button><button class="small" id="quit">Quit to menu</button></div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result" class="hide"></div>
+</div>
+
+<script>
+var D=[];
+function Q(l,q,c,a,b,d,e){D.push({l:l,q:q,o:[c,a,b,d],e:e});}
+/* ---------- Safety & equipment ---------- */
+Q("Safety","Which solution is used to disinfect the bench before and after work?","70% ethanol","Distilled water","Crystal violet","Immersion oil","Rule 9: disinfect with 70% ethanol.");
+Q("Safety","Which of these is allowed inside the microbiology lab?","A lab coat and safety goggles","Chewing gum","Drinks","Sandals","Lab coat and goggles are required; food, gum, drinks and sandals are not.");
+Q("Safety","Before laying down inoculating loops and needles on the bench you must:","flame-sterilise them","wipe them with tissue","rinse them with tap water","leave them to air dry","Rule 11.");
+Q("Safety","Why must a hijab be tucked inside the lab coat?","To avoid catching flame near the Bunsen burner","To keep it clean from agar","To avoid contaminating cultures with hair","To keep goggles in place","Rule 12.");
+Q("Safety","If you have even a minor injury in the lab you should:","report it to the instructor immediately","ignore it if it is minor","wait until the end of the lab","wash it in the lab sink and continue","Rule 15 – report all accidents.");
+Q("Safety","The autoclave is used for:","sterilising media and glassware and decontamination","observing microbes","preparing media at low heat only","weighing reagents","Autoclave = sterilisation / decontamination.");
+Q("Safety","Inoculating microorganisms under aseptic conditions is done in the:","laminar air flow cabinet","water bath","magnetic stirrer","laboratory refrigerator","Laminar air flow.");
+Q("Safety","Which number is for the fire department?","4444","1003","1721","4447","Fire department 4444; campus security 1003; hospital 1721.");
+
+/* ---------- Lab 3 Gram stain ---------- */
+Q("Lab 3","Why are bacterial cells usually stained before microscopy?","Their cells are colourless and hard to see","They are too large to see","They move too fast","They are dead","Most bacteria are colourless.");
+Q("Lab 3","A simple stain uses:","a single stain","two stains","a mordant and a decolorizer","no dye","One dye → all cells show that colour.");
+Q("Lab 3","Which is a differential stain?","Gram stain","Methylene blue stain","Nigrosine stain","India ink stain","Gram, acid-fast and spore stains are differential.");
+Q("Lab 3","Gram-positive bacteria have a ____ layer of peptidoglycan.","thick","very thin","absent","outer lipid","Thick (≈85%).");
+Q("Lab 3","Which structure is found in Gram-negative but NOT Gram-positive cell walls?","An outer membrane containing lipopolysaccharide","Teichoic acid","Thick peptidoglycan","Chitin","Gram-negative: outer membrane with LPS.");
+Q("Lab 3","Teichoic acid is present in the wall of:","Gram-positive bacteria","Gram-negative bacteria","both equally","neither","Gram-negative has no teichoic acid.");
+Q("Lab 3","In the Gram stain the primary stain is:","crystal violet","safranin","Gram's iodine","95% ethanol","Crystal violet colours all cells first.");
+Q("Lab 3","Gram's iodine acts as a:","mordant","counterstain","decolorizer","fixative for slides","It forms the crystal violet–iodine complex.");
+Q("Lab 3","The decolorizer in the Gram stain is:","95% ethyl alcohol","water","safranin","malachite green","Alcohol.");
+Q("Lab 3","The counterstain used in the Gram stain is:","safranin","crystal violet","nigrosine","carbol fuchsin","Safranin stains Gram-negative cells pink.");
+Q("Lab 3","After a correct Gram stain, Gram-negative cells appear:","red or pink","dark violet","green","colourless","They lose crystal violet and take safranin.");
+Q("Lab 3","Gram-positive cells keep the violet colour because alcohol:","dehydrates the thick wall and traps the dye","dissolves the outer membrane","adds a red dye","kills the cell","Dehydration captures the violet stain.");
+Q("Lab 3","Which step is the most essential in the Gram stain?","Alcohol decolorization","Heat fixing","Counterstaining","Drying the slide","It differentiates Gram + from Gram −.");
+Q("Lab 3","Gram-variable species:","show both Gram-positive and Gram-negative reactions","are always Gram-negative","do not stain","only stain with safranin","Both reactions may be visible.");
+Q("Lab 3","For clear Gram-stain results the culture should be:","young and fresh","old","dried out","frozen","Old cultures have damaged walls.");
+Q("Lab 3","How long is crystal violet left on the smear?","60 seconds","5 minutes","10 seconds","30 minutes","60 s (alcohol is 30 s).");
+
+/* ---------- Lab 4 negative + spore ---------- */
+Q("Lab 4","The negative stain is classified as:","an indirect simple stain","a differential stain","a direct simple stain","a spore stain","Background is stained, not the cells.");
+Q("Lab 4","Which dyes are used for negative staining?","Nigrosine and India ink","Crystal violet and safranin","Malachite green and safranin","Methylene blue only","Acidic black dyes.");
+Q("Lab 4","The dye used in negative staining is:","acidic (anionic)","basic (cationic)","a mordant","fluorescent","Acidic dyes are repelled by the negatively charged cell.");
+Q("Lab 4","Why does the dye NOT enter the cell in negative staining?","It is repelled by the negatively charged cell wall","The cell is heat-fixed","The cell is too small","The dye is basic","Like charges repel.");
+Q("Lab 4","In a negative stain the cells appear:","clear on a dark background","blue on a clear background","red on a green background","green on a pink background","Clear cells on a dark background.");
+Q("Lab 4","Why is the negative-stain smear NOT heat-fixed?","Heat changes the size and shape of cells","Heat makes the dye run","The cells are already dead","Heat creates spores","Heat fixation distorts cells.");
+Q("Lab 4","A properly prepared nigrosine smear looks:","grey","black with cracks","colourless","green","Too much nigrosine → black and cracked.");
+Q("Lab 4","The third slide stained with Loeffler's methylene blue is used to:","compare cell size with the negative stain","identify spores","count cells","decolorize the smear","Positive stain for size comparison.");
+Q("Lab 4","Endospore-forming bacteria discussed in the lab belong to the genera:","Bacillus and Clostridium","Escherichia and Salmonella","Pseudomonas and Vibrio","Rhizopus and Aspergillus","Gram-positive soil bacteria.");
+Q("Lab 4","The spore is released when:","the vegetative mother cell disintegrates and dies","the cell divides","nutrients increase","the slide is heated","Then it can germinate when conditions improve.");
+Q("Lab 4","Spore resistance is attributed to the impermeable wall and:","calcium dipicolinate","peptidoglycan only","lipopolysaccharide","ergosterol","Dipicolinic acid–calcium complex.");
+Q("Lab 4","The primary stain in the spore stain is:","malachite green","safranin","nigrosine","iodine","Applied with steam heat for 5 min.");
+Q("Lab 4","After spore staining, spores appear ____ and the rest of the cell ____.","light green; light pink","pink; green","violet; red","colourless; blue","Malachite green in spores, safranin in cells.");
+Q("Lab 4","The decolorizer in the spore stain is:","water","alcohol","acid-alcohol","iodine","Water washes dye from vegetative cells only.");
+Q("Lab 4","In a Gram stain, endospores appear:","colourless","violet","red","green","The tough wall blocks both dyes.");
+Q("Lab 4","The spore stain uses a culture of ____ that is 48–72 h old.","Bacillus subtilis","Escherichia coli","Staphylococcus aureus","Pseudomonas","B. subtilis on a nutrient agar slant.");
+
+/* ---------- Lab 5 CFU ---------- */
+Q("Lab 5","Which is a DIRECT method of measuring bacterial growth?","Direct microscopic count","Standard plate count","MPN","Colony counting","Direct count with DAPI under the microscope.");
+Q("Lab 5","Indirect (cultivation-based) methods count:","viable cells only","live and dead cells","only dead cells","only spores","Only living cells form colonies.");
+Q("Lab 5","The direct microscopic count counts:","both live and dead cells","only living cells","only dead cells","only Gram-positive cells","No cultivation is used.");
+Q("Lab 5","The standard plate count is also known as the:","viable count (CFU)","MPN","turbidity method","Petroff–Hauser count","CFU = colony-forming units.");
+Q("Lab 5","In making the dilutions, what is transferred into 9 mL of diluent each time?","1 mL","9 mL","10 mL","0.1 mL","1 : 10 dilution each step.");
+Q("Lab 5","The dilution in tube 3 is:","10⁻³","10⁻¹","10⁻⁵","10³","Each tube is 10-fold more dilute.");
+Q("Lab 5","Plates chosen for counting should contain:","30–300 colonies","1–10 colonies","300–3000 colonies","exactly 100 colonies","The accepted countable range.");
+Q("Lab 5","The plates are incubated:","upside-down at 35–37 °C for 48–96 h","right side up at 4 °C","at 100 °C for 1 h","upside-down at 60 °C","Standard procedure of the lab.");
+Q("Lab 5","The CFU formula is:","CFU = n ÷ (d × s)","CFU = n × d × s","CFU = d ÷ (n × s)","CFU = n + d + s","n colonies, d dilution factor, s volume plated.");
+Q("Lab 5","A plate with 71 colonies at 10⁻³ dilution (1 mL plated) gives:","71,000 CFU/mL","710 CFU/mL","7,100 CFU/mL","7,100,000 CFU/mL","71 ÷ 10⁻³ = 71,000.");
+Q("Lab 5","Plates with 79 and 62 colonies, d = 10⁻⁴, 1 mL plated. The CFU is:","705,000 CFU/mL","70,500 CFU/mL","141,000 CFU/mL","7,050,000 CFU/mL","Average 70.5 ÷ 10⁻⁴.");
+Q("Lab 5","32 colonies on a 1/10,000 dilution plate means about ____ bacteria/mL.","320,000","3,200","32,000","3,200,000","32 × 10,000.");
+Q("Lab 5","In the turbidity (spectrophotometric) method, higher absorbance means:","more bacteria","fewer bacteria","dead bacteria only","no growth","↑ absorbance → ↑ turbidity → ↑ bacteria.");
+Q("Lab 5","Why do you work close to the Bunsen flame during dilution?","To prevent contamination","To warm the culture","To kill the bacteria","To dry the agar","The air near the flame is sterilised.");
+
+/* ---------- Lab 6 MPN ---------- */
+Q("Lab 6","Coliforms in water are used as indicators of:","fecal contamination","chemical pollution","high pH","low oxygen","Presence suggests fecal contamination and possible pathogens.");
+Q("Lab 6","Which medium is used in the presumptive test?","Lactose broth","EMB agar","Nutrient agar slant","BGLB agar","Lactose broth with Durham tubes.");
+Q("Lab 6","The Durham tube is used to detect:","gas production","colour change","spores","motility","Gas collects in the inverted tube.");
+Q("Lab 6","How many tubes are used in the presumptive test in this lab?","9","3","6","15","3 × 10 mL, 3 × 1 mL and 3 × 0.1 mL.");
+Q("Lab 6","The three larger tubes in the presumptive test receive:","10 mL of water","1 mL of water","0.1 mL of water","no water","They hold the largest sample volume.");
+Q("Lab 6","The presumptive tubes are incubated at:","35 °C for 24–48 h","44.5 °C for 4 h","4 °C for 7 days","60 °C for 1 h","Standard incubation.");
+Q("Lab 6","If no gas forms in any tube of the presumptive test:","the water is safe and the test stops","the confirmatory test must follow","the water must be diluted","the result is doubtful","Coliforms are absent.");
+Q("Lab 6","Gas appearing only after 48 hours is considered:","doubtful","positive","negative","over-contaminated","Probably not due to coliforms; more testing needed.");
+Q("Lab 6","A presumptive test is positive if gas fills at least ____ of the Durham tube within 24 h.","10%","1%","50%","100%","10% or more gas in 24 h.");
+Q("Lab 6","The confirmatory test uses:","BGLB broth and EMB agar","lactose broth only","nutrient agar only","MacConkey agar only","Both media select for coliforms.");
+Q("Lab 6","On EMB agar, E. coli shows:","a metallic green sheen","pink colonies","white colonies","no growth","Typical E. coli appearance.");
+Q("Lab 6","The completed test is positive when BGLB shows gas and the Gram stain shows:","Gram-negative, non-sporulating rods","Gram-positive cocci","Gram-positive spore-forming rods","yeast cells","Coliform characteristics.");
+Q("Lab 6","An MPN code of 3-3-3 means the water is:","over-contaminated and must be diluted","safe to drink","slightly contaminated","free of coliforms","It is outside the table.");
+Q("Lab 6","Fecal coliforms ferment lactose at:","44.5 °C","35 °C only","25 °C","4 °C","They are thermotolerant.");
+Q("Lab 6","Total coliforms are:","Gram-negative non-spore-forming rods that ferment lactose with gas","Gram-positive cocci","spore-forming rods","obligate anaerobic cocci","Family Enterobacteriaceae.");
+Q("Lab 6","The IMVIC pattern of E. coli is:","I+ M+ V− C−","I− M− V+ C+","I+ M+ V− C+","I− M+ V+ C−","E. coli = ++−−.");
+Q("Lab 6","The IMVIC pattern of Enterobacter is:","I− M− V+ C+","I+ M+ V− C−","I+ M+ V− C+","I+ M− V+ C−","Enterobacter = −−++.");
+Q("Lab 6","Why are the confirmatory and completed tests done after a positive presumptive test?","To reduce false positives","To increase the water volume","To kill the coliforms","To count dead cells","Non-coliforms can also ferment lactose.");
+Q("Lab 6","In EMB agar, methylene blue:","inhibits the growth of Gram-positive bacteria","stains lactose","produces gas","kills all bacteria","It makes the agar selective.");
+Q("Lab 6","From the MPN table, a result of 2-1-0 corresponds to ____ per 100 mL.","15","4","23","150","From the MPN index table.");
+Q("Lab 6","Citrobacter colonies on EMB are described as:","pink","metallic green","completely black and shiny","colourless","White colonies indicate non-lactose fermenters.");
+Q("Lab 6","Each gram of human feces contains approximately how many bacteria?","10 billion","1 million","10 thousand","100","From the water lecture.");
+
+/* ---------- Lab 7 mycology ---------- */
+Q("Lab 7","The cell wall of true fungi is composed mainly of:","chitin","peptidoglycan","lipopolysaccharide","cellulose only","Chitin (or cellulose in some).");
+Q("Lab 7","Fungal cell membranes contain:","ergosterol","cholesterol","peptidoglycan","chlorophyll","Ergosterol, not cholesterol.");
+Q("Lab 7","A mass of hyphae is called a:","mycelium","sporangium","vesicle","septum","Mycelium.");
+Q("Lab 7","A coenocytic hypha is one that:","has no septa","has many septa","is unicellular","has chlorophyll","Non-septate protoplasm.");
+Q("Lab 7","Rhizopus stolonifera has which three types of hyphae?","Stolons, rhizoids and sporangiophores","Conidiophores, metulae and phialides","Vesicles, heads and chains","Zoospores, gemmae and oidia","Rhizopus body structure.");
+Q("Lab 7","Which fungus has a swollen vesicle and brown spiny conidia?","Aspergillus niger","Penicillium","Fusarium","Rhizopus","Aspergillus niger.");
+Q("Lab 7","Penicillium differs from Aspergillus because it has:","no vesicle","a large vesicle","crescent conidia","sporangia","No vesicle; small smooth conidia.");
+Q("Lab 7","Crescent (fusiform) conidia are typical of:","Fusarium","Cladosporium","Alternaria","Rhizopus","Fusarium has micro- and macroconidia.");
+Q("Lab 7","Cladosporium produces conidia in:","chains","crescents","sporangia","vesicle heads","Dark septate mycelium with conidial chains.");
+Q("Lab 7","Conidia with oblique and transverse septa are typical of:","Alternaria alternata","Rhizopus stolonifera","Aspergillus niger","Penicillium","Brown–black conidial chains.");
+Q("Lab 7","Which stain is used for the fungal slides?","Lactophenol cotton blue","Crystal violet","Nigrosine","Malachite green","LCB wet mount.");
+Q("Lab 7","Motile zoospores are produced by:","primitive aquatic fungi","advanced terrestrial fungi","all fungi","bacteria","Aquatic fungi with aseptate hyphae.");
+Q("Lab 7","Most fungi are:","saprophytic","photosynthetic","motile","prokaryotic","They live on dead organisms and digest outside the cell.");
+Q("Lab 7","Penicillium roqueforti is used to make:","blue cheese","bread","tempeh","yoghurt","From the lecture slides.");
+
+/* ---------- Lab 8 antimicrobials ---------- */
+Q("Lab 8","An antimicrobial is any agent that:","inhibits or kills microbes","only kills bacteria","only inhibits viruses","feeds microbes","Chemical agents against microbes.");
+Q("Lab 8","The suffix '-cidal' means:","kills","inhibits growth","stains","filters","Bactericidal, fungicidal, algicidal.");
+Q("Lab 8","In 1928 Alexander Fleming observed that:","Penicillium growing on agar inhibited bacteria","Salvarsan cured syphilis","Staphylococcus resisted penicillin","spices kill fungi","Discovery of penicillin.");
+Q("Lab 8","Salvarsan was developed by Paul Ehrlich to treat:","syphilis (Treponema pallidum)","tuberculosis","cholera","malaria","The spirochete Treponema pallidum.");
+Q("Lab 8","Staphylococcus resists penicillin by:","secreting enzymes that neutralise the antibiotic","pumping it out","forming spores","changing colour","Enzymatic inactivation.");
+Q("Lab 8","E. coli resists tetracycline by:","pumping the antibiotic out","secreting enzymes","forming a capsule only","using a mordant","Efflux pumps.");
+Q("Lab 8","The Kirby–Bauer method measures the:","zone of inhibition around a disc","number of colonies","turbidity","gas production","Zone diameter in mm.");
+Q("Lab 8","A larger zone of inhibition indicates the bacterium is:","more sensitive to the agent","more resistant","dead","spore-forming","Higher efficacy and sensitivity.");
+Q("Lab 8","Pure cultures are essential for susceptibility tests because:","a resistant strain may hide among sensitive ones","mixed cultures grow faster","pure cultures have no zones","discs only work on pure water","Mixed cultures give misleading results.");
+Q("Lab 8","Which action helps delay antibiotic resistance?","Completing the full antibiotic course","Stopping when you feel better","Using antibiotics for viral colds","Sharing leftover antibiotics","Also: avoid unnecessary prescriptions, good hygiene.");
+
+/* ================= APP ================= */
+var NAMES={"Safety": "Safety & equipment", "Lab 3": "Gram stain", "Lab 4": "Negative & spore stains", "Lab 5": "CFU plate count", "Lab 6": "MPN & water quality", "Lab 7": "Mycology", "Lab 8": "Antimicrobials"};
+var LES=Object.keys(NAMES);
+function $(id){return document.getElementById(id)}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+var S={list:[],i:0,mode:"study",t0:0};
+
+/* theme */
+(function(){try{var t=localStorage.getItem("lab-theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}})();
+$("theme").onclick=function(){var r=document.documentElement;var n=r.getAttribute("data-theme")==="dark"?"light":"dark";r.setAttribute("data-theme",n);try{localStorage.setItem("lab-theme",n);}catch(e){}};
+
+/* menu chips */
+function buildChips(){
+  var h="";
+  LES.forEach(function(l){
+    var n=D.filter(function(q){return q.l===l}).length;
+    h+='<label class="chip clab on"><input type="checkbox" value="'+l+'" checked> <span><b>'+l+'</b> '+NAMES[l]+' <small>('+n+')</small></span></label>';
+  });
+  $("chips").innerHTML=h;
+  [].forEach.call($("chips").querySelectorAll("input"),function(c){c.onchange=function(){c.parentNode.classList.toggle("on",c.checked);avail();};});
+  avail();
+}
+function selected(){return [].filter.call($("chips").querySelectorAll("input"),function(c){return c.checked}).map(function(c){return c.value});}
+function avail(){var s=selected();var n=D.filter(function(q){return s.indexOf(q.l)>=0}).length;$("avail").textContent=n+" questions available in your selection (bank total: "+D.length+")";$("start").disabled=n===0;}
+function setSel(f){[].forEach.call($("chips").querySelectorAll("input"),function(c){c.checked=f(c.value);c.parentNode.classList.toggle("on",c.checked);});avail();}
+$("selAll").onclick=function(){setSel(function(){return true})};
+$("selC4").onclick=function(){setSel(function(v){return ["Safety","Lab 3","Lab 4","Lab 5"].indexOf(v)>=0})};
+$("selC5").onclick=function(){setSel(function(v){return ["Lab 6","Lab 7","Lab 8"].indexOf(v)>=0})};
+
+function prepare(src){
+  return src.map(function(q,ix){
+    var o=q.o.map(function(t,k){return {t:t,ok:k===0}});
+    return {l:q.l,q:q.q,e:q.e,o:shuffle(o),pick:null};
+  });
+}
+function begin(items){
+  S.mode=document.querySelector('input[name="mode"]:checked').value;
+  var list=items.slice();
+  if($("shuf").checked)shuffle(list);
+  var cnt=parseInt($("count").value,10);
+  if(cnt>0&&cnt<list.length)list=list.slice(0,cnt);
+  S.list=prepare(list);S.i=0;S.t0=Date.now();
+  $("menu").classList.add("hide");$("result").classList.add("hide");$("quiz").classList.remove("hide");
+  render();window.scrollTo(0,0);
+}
+$("start").onclick=function(){var s=selected();begin(D.filter(function(q){return s.indexOf(q.l)>=0}));};
+
+/* render question */
+var LET=["A","B","C","D"];
+function render(){
+  var it=S.list[S.i],n=S.list.length;
+  $("qnum").textContent="Question "+(S.i+1)+" / "+n;
+  $("qtag").innerHTML='<span class="tag clab">'+it.l+' · '+NAMES[it.l]+'</span>';
+  $("pb").style.width=((S.i+1)/n*100)+"%";
+  $("qtext").innerHTML=it.q;
+  var h="";
+  it.o.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'"><b>'+LET[k]+'</b><span>'+o.t+'</span></button>';});
+  $("opts").innerHTML=h;
+  $("fb").innerHTML="";
+  var btns=$("opts").querySelectorAll(".opt");
+  [].forEach.call(btns,function(b){b.onclick=function(){choose(parseInt(b.getAttribute("data-k"),10));};});
+  paint();
+  $("prev").disabled=S.i===0;
+  var last=S.i===n-1;
+  $("next").textContent=last?"Finish ✔":"Next →";
+  $("next").disabled=(S.mode==="study"&&it.pick===null);
+  buildGrid();live();
+}
+function paint(){
+  var it=S.list[S.i];
+  var btns=$("opts").querySelectorAll(".opt");
+  [].forEach.call(btns,function(b,k){
+    b.classList.remove("sel","ok","bad");b.disabled=false;
+    if(it.pick===null)return;
+    if(S.mode==="study"){
+      b.disabled=true;
+      if(it.o[k].ok)b.classList.add("ok");
+      else if(k===it.pick)b.classList.add("bad");
+    }else if(k===it.pick)b.classList.add("sel");
+  });
+  if(S.mode==="study"&&it.pick!==null){
+    var good=it.o[it.pick].ok;
+    var right=LET[it.o.findIndex(function(o){return o.ok})];
+    $("fb").innerHTML='<div class="fb '+(good?"":"bad")+'"><strong>'+(good?"✅ Correct!":"❌ Wrong – the correct answer is "+right)+'</strong>'+it.e+'</div>';
+  }else $("fb").innerHTML="";
+}
+function choose(k){
+  var it=S.list[S.i];
+  if(S.mode==="study"&&it.pick!==null)return;
+  it.pick=k;paint();
+  $("next").disabled=false;
+  buildGrid();live();
+}
+function live(){
+  if(S.mode!=="study"){var a=S.list.filter(function(x){return x.pick!==null}).length;$("live").textContent="Answered: "+a+" / "+S.list.length;return;}
+  var d=S.list.filter(function(x){return x.pick!==null});
+  var c=d.filter(function(x){return x.o[x.pick].ok}).length;
+  $("live").textContent="Score so far: "+c+" / "+d.length;
+}
+function buildGrid(){
+  var h="";
+  S.list.forEach(function(it,k){
+    var c="";
+    if(it.pick!==null)c=S.mode==="study"?(it.o[it.pick].ok?"ok":"bad"):"ans";
+    if(k===S.i)c+=" cur";
+    h+='<button class="'+c+'" data-i="'+k+'">'+(k+1)+'</button>';
+  });
+  $("grid").innerHTML=h;
+  [].forEach.call($("grid").querySelectorAll("button"),function(b){b.onclick=function(){S.i=parseInt(b.getAttribute("data-i"),10);render();};});
+}
+$("prev").onclick=function(){if(S.i>0){S.i--;render();}};
+$("next").onclick=function(){
+  if(S.i<S.list.length-1){S.i++;render();window.scrollTo(0,0);}
+  else finish();
+};
+$("finish").onclick=function(){finish();};
+$("quit").onclick=function(){if(confirm("Quit and return to the menu? Your progress will be lost.")){showMenu();}};
+function showMenu(){$("quiz").classList.add("hide");$("result").classList.add("hide");$("menu").classList.remove("hide");window.scrollTo(0,0);}
+
+document.addEventListener("keydown",function(e){
+  if($("quiz").classList.contains("hide"))return;
+  var k={"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3}[e.key.toLowerCase()];
+  if(k!==undefined){choose(k);return;}
+  if((e.key==="Enter"||e.key==="ArrowRight")&&!$("next").disabled){$("next").click();}
+  if(e.key==="ArrowLeft"&&!$("prev").disabled){$("prev").click();}
+});
+
+/* results */
+function finish(){
+  var un=S.list.filter(function(x){return x.pick===null}).length;
+  if(un>0&&!confirm("You have "+un+" unanswered question(s). Finish anyway? They will count as wrong.")){return;}
+  var n=S.list.length;
+  var right=S.list.filter(function(x){return x.pick!==null&&x.o[x.pick].ok}).length;
+  var wrong=S.list.filter(function(x){return x.pick!==null&&!x.o[x.pick].ok}).length;
+  var pct=Math.round(right/n*100);
+  var secs=Math.round((Date.now()-S.t0)/1000);
+  var tm=Math.floor(secs/60)+" min "+(secs%60)+" s";
+  var col=pct>=75?"var(--g)":(pct>=60?"var(--y)":"var(--r)");
+  var msg=pct>=90?"🏆 Excellent! You are ready for a hard exam.":pct>=75?"👏 Very good – review the missed questions and you're set.":pct>=60?"👍 Good, but revise the lessons with the lowest scores below.":"📚 Keep studying – go back to the study guide and retry the weak lessons.";
+  var per={};
+  S.list.forEach(function(x){var p=per[x.l]||(per[x.l]={t:0,r:0});p.t++;if(x.pick!==null&&x.o[x.pick].ok)p.r++;});
+  var h='<div class="card"><h2 style="text-align:center">📊 Your result</h2><div class="score"><div class="ring" style="--p:'+pct+';--c:'+col+'"><div><b>'+pct+'%</b><span>'+right+' / '+n+'</span></div></div>'
+   +'<div><div class="stats"><div class="s1"><b>'+right+'</b>Correct</div><div class="s2"><b>'+wrong+'</b>Wrong</div><div class="s3"><b>'+un+'</b>Skipped</div></div><p style="text-align:center;color:var(--muted);margin:10px 0 0">Time: '+tm+'</p></div></div>'
+   +'<p style="text-align:center;font-weight:600;font-size:1.1rem">'+msg+'</p></div>';
+  h+='<div class="card"><h2>Score by lesson</h2>';
+  LES.forEach(function(l){var p=per[l];if(!p)return;var pc=Math.round(p.r/p.t*100);var c=pc>=75?"var(--g)":pc>=60?"var(--y)":"var(--r)";
+    h+='<div class="lb"><div class="h"><span><b>'+l+'</b> '+NAMES[l]+'</span><span>'+p.r+'/'+p.t+' ('+pc+'%)</span></div><div class="bar"><i style="width:'+pc+'%;background:'+c+'"></i></div></div>';});
+  h+='</div><div class="card"><div class="row">'
+   +'<button class="btn g" id="rWrong"'+((wrong+un)===0?" disabled":"")+'>🔁 Retry wrong / skipped only</button>'
+   +'<button class="btn" id="rAgain">🔄 Restart same set</button>'
+   +'<button class="btn sec" id="rMenu">🏠 Back to menu</button></div></div>';
+  h+='<div class="card"><h2>✅ Check your answers</h2><div class="row"><button class="small" id="fAll">Show all</button><button class="small" id="fBad">Show wrong / skipped only</button></div><div id="review"></div></div>';
+  $("result").innerHTML=h;
+  $("quiz").classList.add("hide");$("result").classList.remove("hide");
+  function review(onlyBad){
+    var r="";
+    S.list.forEach(function(x,k){
+      var ok=x.pick!==null&&x.o[x.pick].ok;
+      if(onlyBad&&ok)return;
+      var cls=ok?"ok":(x.pick===null?"un":"bad");
+      var right=x.o.filter(function(o){return o.ok})[0].t;
+      r+='<div class="rv '+cls+'"><p><b>Q'+(k+1)+'.</b> <span class="tag clab">'+x.l+'</span> '+x.q+'</p>';
+      if(x.pick===null)r+='<p class="yours">⚠ Not answered</p>';
+      else if(!ok)r+='<p class="yours">Your answer: '+x.o[x.pick].t+'</p>';
+      r+='<p class="right">✔ Correct answer: '+right+'</p><p style="color:var(--muted)">'+x.e+'</p></div>';
+    });
+    $("review").innerHTML=r||'<p>🎉 Nothing to show – all answers were correct!</p>';
+  }
+  review(false);
+  $("fAll").onclick=function(){review(false)};
+  $("fBad").onclick=function(){review(true)};
+  $("rMenu").onclick=showMenu;
+  $("rAgain").onclick=function(){
+    S.list.forEach(function(x){x.pick=null;shuffle(x.o);});
+    if($("shuf").checked)shuffle(S.list);
+    S.i=0;S.t0=Date.now();$("result").classList.add("hide");$("quiz").classList.remove("hide");render();window.scrollTo(0,0);
+  };
+  $("rWrong").onclick=function(){
+    var bad=S.list.filter(function(x){return x.pick===null||!x.o[x.pick].ok});
+    S.list=bad.map(function(x){return {l:x.l,q:x.q,e:x.e,o:shuffle(x.o.map(function(o){return {t:o.t,ok:o.ok}})),pick:null};});
+    S.i=0;S.t0=Date.now();$("result").classList.add("hide");$("quiz").classList.remove("hide");render();window.scrollTo(0,0);
+  };
+  window.scrollTo(0,0);
+}
+
+buildChips();
+
+</script>
+</body>
+</html>
